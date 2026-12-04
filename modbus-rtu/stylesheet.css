@@ -131,7 +131,7 @@ html{
     content:"";
     position:absolute;
     left:50%;
-    bottom:4px;
+    bottom:5px;
     width:0;
     height:2px;
     background: linear-gradient(90deg,#2563EB,#38BDF8);
@@ -618,7 +618,7 @@ body{
 
     .mb .hero{
         padding-top:10rem;
-        height: 50vh;
+        height: auto;
     }
 
     #enquire h2{
