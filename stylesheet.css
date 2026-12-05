@@ -790,7 +790,7 @@ hr{
         line-height: 1.2;
     }
     #solutions-card{
-        height: 37rem;
+        height: auto;
     }
     .sol_cont{
         margin: 0;
