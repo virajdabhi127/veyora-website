@@ -6,6 +6,7 @@
     <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
     <link rel="shortcut icon" href="/images/favicon.ico">
     <title>Modbus RTU</title>
+    <meta name="description" content="Veyora Modbus RTU: monitor, control and analyse meters, VFDs and gensets from one web dashboard.">
     <link rel="stylesheet" href="/modbus-rtu/stylesheet.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,56 +40,70 @@
     </div>
     <main class="mb">
         <div class="hero"><div class="w">
-        <span class="tag">Industrial monitoring</span>
-        <h1>Your Modbus meters, live on one web dashboard</h1>
-        <p>Veyora Modbus RTU Monitor that reads your existing RS-485 energy meters and turns the readings into live values, load graphs and analysis.</p>
+        <span class="tag">Monitor · Control · Analyse</span>
+        <h1>Monitor, control and analyse your whole plant from one dashboard</h1>
+        <p>Veyora Modbus RTU connects your energy meters, VFDs and genset controllers over RS-485, and brings live values, load curves and power quality analysis into one web dashboard.</p>
         <a class="btn" href="#dashboard">See the dashboard demo</a><a class="btn o" href="#enquire">Start enquiry</a>
         </div></div>
 
         <section><div class="w">
         <h2>How it works</h2><p class="sub">Three links from the panel to your screen.</p>
         <div class="flow">
-        <div class="card"><h3>1. Your meters</h3><p>Modbus RTU energy meters in your panels, daisy-chained on an RS-485 pair.</p></div>
-        <div class="card"><h3>2. Veyora master</h3><p>Mounted near the panel. Polls each meter over an isolated RS-485 port.</p></div>
-        <div class="card"><h3>3. Web dashboard</h3><p>Data goes over Ethernet or WiFi as backup, to a browser dashboard on desktop or mobile.</p></div>
+        <div class="card"><h3>1. Your equipment</h3><p>Modbus RTU energy meters, VFDs, genset controllers and otherdevices, daisy-chained on an RS-485 pair.</p></div>
+        <div class="card"><h3>2. Veyora master</h3><p>Mounted near the panel. Reads and writes to each device over an isolated RS-485 port.</p></div>
+        <div class="card"><h3>3. One web dashboard</h3><p>Data goes over Ethernet or WiFi, to a browser dashboard on desktop.</p></div>
         </div></div></section>
 
         <section id="features" class="tight"><div class="w">
-        <h2>Features</h2><p class="sub">Final scope is agreed for each site.</p>
-        <div class="grid">
-        <div class="card"><h3>Live readings</h3><p>Voltage, current, kW, power factor and kWh, as provided by each meter.</p></div>
-        <div class="card"><h3>Load curve</h3><p>Load trend per meter or for the whole site, so peaks are easy to spot.</p></div>
-        <div class="card"><h3>Load analysis</h3><p>Peak demand, average load, load factor and energy cost at your tariff.</p></div>
-        <div class="card"><h3>Consumption reports</h3><p>Download monthly or annual energy consumption reports in Excel format, for each meter or the whole plant.</p></div>
+        <h2>One dashboard, three jobs</h2><p class="sub">Final scope is agreed for each site.</p>
+        <div class="pillars">
+        <div class="pillar"><h3>Monitor</h3>
+        <div class="card"><h4>Live readings</h4><p>Voltage, current, kW, power factor and kWh, as provided by each meter.</p></div>
+        <div class="card"><h4>Power quality</h4><p>THD of voltage and current, where the meter provides it.</p></div>
+        <div class="card"><h4>Equipment status</h4><p>Running state, alarms and faults from VFDs and genset controllers.</p></div></div>
+        <div class="pillar"><h3>Control</h3>
+        <div class="card"><h4>VFD control</h4><p>Start, stop and speed setpoint, with live status feedback.</p></div>
+        <div class="card"><h4>Genset control</h4><p>Check status and start or stop the genset from the dashboard.</p></div>
+        <div class="card"><h4>Safe operation</h4><p>Control actions need a login and a confirmation step.</p></div></div>
+        <div class="pillar"><h3>Analyse</h3>
+        <div class="card"><h4>Load curve</h4><p>Load trend per meter or for the whole site, so peaks are easy to spot.</p></div>
+        <div class="card"><h4>Load analysis</h4><p>Peak demand, average load, load factor and energy cost at your tariff.</p></div>
+        <div class="card"><h4>Consumption reports</h4><p>Monthly or annual reports in Excel format, for each meter or the whole plant.</p></div></div>
         </div></div></section>
 
-        <section id="dashboard" class="alt"><div class="w">
-        <h2>Dashboard demo</h2><p class="sub">Try it: pick a meter, touch the graph and change the tariff.</p>
+        <!-- <section id="dashboard" class="alt"><div class="w">
+        <h2>Dashboard demo</h2><p class="sub">Try it: pick a meter, touch the graph, change the tariff and use the controls.</p>
         <div class="bar"><select id="meter" aria-label="Meter"></select><span class="demo">Simulated data, not a real site</span></div>
         <div class="kpis" id="kpis"></div>
         <div class="card"><h3>Load, last 24 hours (15-minute average kW)</h3><svg id="chart" viewBox="0 0 800 320" role="img" aria-label="Load graph"></svg><div class="tip" id="tip"></div></div>
         <div class="grid" style="margin-top:14px">
         <div class="card"><h3>Analysis</h3><div id="analysis"></div><p style="margin-top:12px"><label>Tariff ₹/kWh <input id="rate" type="number" value="8" min="0" step="0.1" style="width:90px"></label></p></div>
         <div class="card"><h3>Phase current now</h3><div id="phase"></div></div>
-        </div></div></section>
+        <div class="card"><h3>Equipment control <span class="soon">Simulated</span></h3>
+        <div class="ctl"><b>VFD, Compressor 1</b><span id="vstate">Running</span>
+        <label>Speed <output id="vout">42</output> Hz<input id="vhz" type="range" min="20" max="50" value="42"></label>
+        <button type="button" class="cb" id="vbtn">Stop</button></div>
+        <div class="ctl"><b>Genset, 250 kVA</b><span id="gstate">Standby, mains healthy</span>
+        <button type="button" class="cb" id="gbtn">Start</button></div></div>
+        </div></div></section> -->
 
         <section id="specs"><div class="w">
         <h2>Specifications</h2>
         <div class="card"><table>
         <tr><th>Protocol</th><td>Modbus RTU</td></tr>
         <tr><th>Serial interface</th><td>RS-485</td></tr>
-        <tr><th>Baud rate</th><td>upto 115200 bps</td></tr>
+        <tr><th>Baud rate</th><td>9600 to 115200 bps</td></tr>
         <tr><th>Power input</th><td>24 V DC</td></tr>
         <tr><th>Network</th><td>Ethernet & WiFi</td></tr>
-        <tr><th>Meters</th><td>Modbus RTU meters with a documented register map; compatibility is checked before installation</td></tr>
+        <tr><th>Devices</th><td>Modbus RTU energy meters, VFDs, genset controllers and other Modbus RTU devices with a documented register map</td></tr>
         <tr><th>Interface</th><td>Web dashboard on desktop</td></tr>
-        <tr><th>Device limit</th><td>Up to 30 meters per master (on one RS-485 bus)</td></tr>
+        <tr><th>Device limit</th><td>Up to 30 devices per master (on one RS-485 bus)</td></tr>
         </table></div></div></section>
 
         <section id="enquire" class="tight"><div class="w">
         <div style="background:#050A19;color:#fff;border-radius:1.5rem;padding:4rem 2rem;text-align:center">
         <h2>Want your whole plant on one dashboard?</h2>
-        <P>Easily access live values, load curves and many more</P>
+        <p>Monitor, control and analyse everything from one screen.</p>
         <a class="btn" href="#contact" style="margin:2.4rem 0">Contact Us</a>
         <p><a href="tel:+919429587233">+91 94295 87233</a> · <a href="mailto:enquiry.veyora@gmail.com">enquiry.veyora@gmail.com</a></p>
         </div></div></section>
@@ -193,53 +208,58 @@
         });
     </script>
 <script>
-(function(){
-const $=id=>document.getElementById(id),N=96,STEP=9e5;
-const meters=[["Main incomer",120],["Compressor panel",45],["Production line",60]];
-const end=Math.floor(Date.now()/STEP)*STEP;
-function load(base,t,s){const d=new Date(t),h=d.getHours()+d.getMinutes()/60;
- const shift=h>=8&&h<20?1:.38,lunch=h>=13&&h<14?.7:1;
- return base*shift*lunch*(1+.09*Math.sin(t/37e5+s)+.05*Math.sin(t/11e5+s*3))}
-// Main incomer = the two sub-panels + other loads
-const raw=[1,2].map(i=>Array.from({length:N},(_,k)=>load(meters[i][1],end-(N-1-k)*STEP,i)));
-const data=[Array.from({length:N},(_,k)=>raw[0][k]+raw[1][k]+load(15,end-(N-1-k)*STEP,5)),...raw];
-$("meter").innerHTML=meters.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join("");
-const time=k=>new Date(end-(N-1-k)*STEP).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
-const f=(v,d=1)=>v.toLocaleString("en-IN",{maximumFractionDigits:d,minimumFractionDigits:d});
-let tick=0;
-function render(){
- const i=+$("meter").value,a=data[i],j=Math.sin(tick/3+i);
- const now=a[N-1]*(1+.015*j),pf=.93+.012*Math.sin(tick/5+i),v=415+3*Math.sin(tick/4);
- const amp=now*1000/(Math.sqrt(3)*v*pf);
- const peak=Math.max(...a),pk=a.indexOf(peak),avg=a.reduce((s,x)=>s+x,0)/N,kwh=avg*24,rate=Math.max(0,+$("rate").value||0);
- $("kpis").innerHTML=[["Load now",f(now)+" kW"],["Voltage (L-L)",f(v)+" V"],["Avg current",f(amp)+" A"],["Power factor",f(pf,2)],["Energy, 24 h",f(kwh,0)+" kWh"]].map(x=>`<div class="card kpi"><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join("");
- $("analysis").innerHTML=`<table><tr><th>Peak demand</th><td>${f(peak)} kW at ${time(pk)}</td></tr><tr><th>Average load</th><td>${f(avg)} kW</td></tr><tr><th>Minimum load</th><td>${f(Math.min(...a))} kW</td></tr><tr><th>Load factor</th><td>${f(avg/peak*100,0)}%</td></tr><tr><th>Energy cost, 24 h</th><td>₹${f(kwh*rate,0)} (energy only)</td></tr></table>`;
- const p=[1.06+.01*j,.97,.97-.01*j].map(x=>x*amp),m=(p[0]+p[1]+p[2])/3,un=Math.max(...p.map(x=>Math.abs(x-m)))/m*100;
- $("phase").innerHTML=["R","Y","B"].map((n,k)=>`<div class="ph"><b>${n}</b><span><i style="width:${p[k]/Math.max(...p)*100}%"></i></span><span>${f(p[k])} A</span></div>`).join("")+`<p style="margin-top:12px">Current unbalance: <b>${f(un)}%</b></p>`;
-}
-function chart(){
- const a=data[+$("meter").value],max=Math.ceil(Math.max(...a)*1.15/20)*20,L=62,R=780,T=14,B=280;
- const x=k=>L+k*(R-L)/(N-1),y=v=>B-v/max*(B-T);
- const line=a.map((v,k)=>`${k?"L":"M"}${x(k).toFixed(1)} ${y(v).toFixed(1)}`).join("");
- let s="";
- for(let g=0;g<=4;g++){const v=max*g/4;s+=`<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="#e2e8f0"/><text x="${L-8}" y="${y(v)+5}" text-anchor="end">${v}</text>`}
- [0,32,64,95].forEach(k=>s+=`<text x="${x(k)}" y="310" text-anchor="${k==0?"start":k==95?"end":"middle"}">${time(k)}</text>`);
- s+=`<path d="${line}L${R} ${B}L${L} ${B}Z" fill="#2563EB1f"/><path d="${line}" fill="none" stroke="#2563EB" stroke-width="2.5"/><line id="cur" y1="${T}" y2="${B}" stroke="#050A19" stroke-dasharray="4" opacity="0"/><g id="pop" opacity="0" pointer-events="none"><circle id="dot" r="5" fill="#2563EB" stroke="#fff" stroke-width="2"/><rect id="box" rx="6" fill="#050A19"/><text id="lbl" style="fill:#fff"></text></g>`;
- $("chart").innerHTML=s;$("tip").textContent="Touch or hover over the graph to read a value.";
- const pick=e=>{const r=$("chart").getBoundingClientRect(),px=(e.clientX-r.left)/r.width*800,k=Math.max(0,Math.min(N-1,Math.round((px-L)/(R-L)*(N-1))));
-  $("cur").setAttribute("x1",x(k));$("cur").setAttribute("x2",x(k));$("cur").setAttribute("opacity",.5);
-  const set=(id,o)=>{for(const n in o)$(id).setAttribute(n,o[n])};
-  $("pop").setAttribute("opacity",1);$("lbl").textContent=`${time(k)} · ${f(a[k])} kW`;
-  set("dot",{cx:x(k),cy:y(a[k])});set("lbl",{x:0,y:0});
-  const t=$("lbl").getBBox(),w=t.width+16,h=t.height+10;
-  const bx=x(k)+12+w>800?x(k)-12-w:x(k)+12, by=y(a[k])-h-10<0?y(a[k])+10:y(a[k])-h-10;
-  set("box",{x:bx,y:by,width:w,height:h});set("lbl",{x:bx+8,y:by+5-t.y})};
- $("chart").onpointermove=pick;$("chart").onpointerleave=e=>{if(e.pointerType==="mouse"){$("pop").setAttribute("opacity",0);$("cur").setAttribute("opacity",0)}};$("chart").onpointerdown=pick;
-}
-$("meter").onchange=()=>{chart();render()};
-$("rate").oninput=render;
-chart();render();setInterval(()=>{tick++;render()},2000);
-})();
+// (function(){
+// const $=id=>document.getElementById(id),N=96,STEP=9e5;
+// const meters=[["Main incomer",120],["Compressor panel",45],["Production line",60]];
+// const end=Math.floor(Date.now()/STEP)*STEP;
+// function load(base,t,s){const d=new Date(t),h=d.getHours()+d.getMinutes()/60;
+//  const shift=h>=8&&h<20?1:.38,lunch=h>=13&&h<14?.7:1;
+//  return base*shift*lunch*(1+.09*Math.sin(t/37e5+s)+.05*Math.sin(t/11e5+s*3))}
+// // Main incomer = the two sub-panels + other loads
+// const raw=[1,2].map(i=>Array.from({length:N},(_,k)=>load(meters[i][1],end-(N-1-k)*STEP,i)));
+// const data=[Array.from({length:N},(_,k)=>raw[0][k]+raw[1][k]+load(15,end-(N-1-k)*STEP,5)),...raw];
+// $("meter").innerHTML=meters.map((m,i)=>`<option value="${i}">${m[0]}</option>`).join("");
+// const time=k=>new Date(end-(N-1-k)*STEP).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});
+// const f=(v,d=1)=>v.toLocaleString("en-IN",{maximumFractionDigits:d,minimumFractionDigits:d});
+// let tick=0;
+// function render(){
+//  const i=+$("meter").value,a=data[i],j=Math.sin(tick/3+i);
+//  const now=a[N-1]*(1+.015*j),pf=.93+.012*Math.sin(tick/5+i),v=415+3*Math.sin(tick/4);
+//  const amp=now*1000/(Math.sqrt(3)*v*pf);
+//  const peak=Math.max(...a),pk=a.indexOf(peak),avg=a.reduce((s,x)=>s+x,0)/N,kwh=avg*24,rate=Math.max(0,+$("rate").value||0);
+//  $("kpis").innerHTML=[["Load now",f(now)+" kW"],["Voltage (L-L)",f(v)+" V"],["Avg current",f(amp)+" A"],["Power factor",f(pf,2)],["THD, voltage",f(2.1+.3*Math.sin(tick/4+i),1)+" %"],["THD, current",f(7.5-a[N-1]/(data[i].reduce((m,x)=>Math.max(m,x),0))*3+.5*Math.sin(tick/3),1)+" %"],["Energy, 24 h",f(kwh,0)+" kWh"]].map(x=>`<div class="card kpi"><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join("");
+//  $("analysis").innerHTML=`<table><tr><th>Peak demand</th><td>${f(peak)} kW at ${time(pk)}</td></tr><tr><th>Average load</th><td>${f(avg)} kW</td></tr><tr><th>Minimum load</th><td>${f(Math.min(...a))} kW</td></tr><tr><th>Load factor</th><td>${f(avg/peak*100,0)}%</td></tr><tr><th>Energy cost, 24 h</th><td>₹${f(kwh*rate,0)} (energy only)</td></tr></table>`;
+//  const p=[1.06+.01*j,.97,.97-.01*j].map(x=>x*amp),m=(p[0]+p[1]+p[2])/3,un=Math.max(...p.map(x=>Math.abs(x-m)))/m*100;
+//  $("phase").innerHTML=["R","Y","B"].map((n,k)=>`<div class="ph"><b>${n}</b><span><i style="width:${p[k]/Math.max(...p)*100}%"></i></span><span>${f(p[k])} A</span></div>`).join("")+`<p style="margin-top:12px">Current unbalance: <b>${f(un)}%</b></p>`;
+// }
+// function chart(){
+//  const a=data[+$("meter").value],max=Math.ceil(Math.max(...a)*1.15/20)*20,L=62,R=780,T=14,B=280;
+//  const x=k=>L+k*(R-L)/(N-1),y=v=>B-v/max*(B-T);
+//  const line=a.map((v,k)=>`${k?"L":"M"}${x(k).toFixed(1)} ${y(v).toFixed(1)}`).join("");
+//  let s="";
+//  for(let g=0;g<=4;g++){const v=max*g/4;s+=`<line x1="${L}" x2="${R}" y1="${y(v)}" y2="${y(v)}" stroke="#e2e8f0"/><text x="${L-8}" y="${y(v)+5}" text-anchor="end">${v}</text>`}
+//  [0,32,64,95].forEach(k=>s+=`<text x="${x(k)}" y="310" text-anchor="${k==0?"start":k==95?"end":"middle"}">${time(k)}</text>`);
+//  s+=`<path d="${line}L${R} ${B}L${L} ${B}Z" fill="#2563EB1f"/><path d="${line}" fill="none" stroke="#2563EB" stroke-width="2.5"/><line id="cur" y1="${T}" y2="${B}" stroke="#050A19" stroke-dasharray="4" opacity="0"/><g id="pop" opacity="0" pointer-events="none"><circle id="dot" r="5" fill="#2563EB" stroke="#fff" stroke-width="2"/><rect id="box" rx="6" fill="#050A19"/><text id="lbl" style="fill:#fff"></text></g>`;
+//  $("chart").innerHTML=s;$("tip").textContent="Touch or hover over the graph to read a value.";
+//  const pick=e=>{const r=$("chart").getBoundingClientRect(),px=(e.clientX-r.left)/r.width*800,k=Math.max(0,Math.min(N-1,Math.round((px-L)/(R-L)*(N-1))));
+//   $("cur").setAttribute("x1",x(k));$("cur").setAttribute("x2",x(k));$("cur").setAttribute("opacity",.5);
+//   const set=(id,o)=>{for(const n in o)$(id).setAttribute(n,o[n])};
+//   $("pop").setAttribute("opacity",1);$("lbl").textContent=`${time(k)} · ${f(a[k])} kW`;
+//   set("dot",{cx:x(k),cy:y(a[k])});set("lbl",{x:0,y:0});
+//   const t=$("lbl").getBBox(),w=t.width+16,h=t.height+10;
+//   const bx=x(k)+12+w>800?x(k)-12-w:x(k)+12, by=y(a[k])-h-10<0?y(a[k])+10:y(a[k])-h-10;
+//   set("box",{x:bx,y:by,width:w,height:h});set("lbl",{x:bx+8,y:by+5-t.y})};
+//  $("chart").onpointermove=pick;$("chart").onpointerleave=e=>{if(e.pointerType==="mouse"){$("pop").setAttribute("opacity",0);$("cur").setAttribute("opacity",0)}};$("chart").onpointerdown=pick;
+// }
+// $("meter").onchange=()=>{chart();render()};
+// $("rate").oninput=render;
+// let vr=true,gr=false;
+// $("vhz").oninput=()=>{$("vout").textContent=$("vhz").value;if(vr)$("vstate").textContent="Running at "+$("vhz").value+" Hz"};
+// $("vbtn").onclick=()=>{vr=!vr;$("vbtn").textContent=vr?"Stop":"Start";$("vstate").textContent=vr?"Running at "+$("vhz").value+" Hz":"Stopped"};
+// $("gbtn").onclick=()=>{gr=!gr;$("gbtn").textContent=gr?"Stop":"Start";$("gstate").textContent=gr?"Running (demo)":"Standby, mains healthy"};
+// $("vstate").textContent="Running at 42 Hz";
+// chart();render();setInterval(()=>{tick++;render()},2000);
+// })();
 </script>
 </body>
 </html>
