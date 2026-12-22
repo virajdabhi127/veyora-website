@@ -1,0 +1,6 @@
+export const actionTypes = {
+    LOGIN_REQUESTED: 'login/LOGIN_REQUESTED',
+    LOGIN_SUCCEEDED: 'login/LOGIN_SUCCEEDED',
+    LOGIN_FAILED: 'login/LOGIN_FAILED',
+    LOGIN_REDIRECT_HANDLED: 'login/LOGIN_REDIRECT_HANDLED',
+};

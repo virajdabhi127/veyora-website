@@ -16,6 +16,12 @@ export default defineConfig({
       Icons: fileURLToPath(
         new URL('./src/assets/icons', import.meta.url),
       ),
+      utils: fileURLToPath(
+        new URL('./src/utils', import.meta.url),
+      ),
+      apiClass: fileURLToPath(
+        new URL('./src/api/index.jsx', import.meta.url),
+      ),
     },
   },
   build: {
