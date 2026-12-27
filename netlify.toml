@@ -2,68 +2,109 @@
   command = "npm run build"
   publish = "dist"
 
+# Public routes are handled by the React application.
 [[redirects]]
   from = "/about"
   to = "/index.html"
   status = 200
   force = true
-
+[[redirects]]
+  from = "/about/index.html"
+  to = "/index.html"
+  status = 200
+  force = true
 [[redirects]]
   from = "/admin"
   to = "/index.html"
   status = 200
   force = true
-
+[[redirects]]
+  from = "/admin/index.html"
+  to = "/index.html"
+  status = 200
+  force = true
 [[redirects]]
   from = "/energy-monitor"
   to = "/index.html"
   status = 200
   force = true
-
+[[redirects]]
+  from = "/energy-monitor/index.html"
+  to = "/index.html"
+  status = 200
+  force = true
 [[redirects]]
   from = "/energy-monitor/dashboard"
   to = "/index.html"
   status = 200
   force = true
-
+[[redirects]]
+  from = "/energy-monitor/dashboard/index.html"
+  to = "/index.html"
+  status = 200
+  force = true
 [[redirects]]
   from = "/dashboard"
   to = "/index.html"
   status = 200
   force = true
-
 [[redirects]]
   from = "/login"
   to = "/index.html"
   status = 200
   force = true
-
+[[redirects]]
+  from = "/login/index.html"
+  to = "/index.html"
+  status = 200
+  force = true
 [[redirects]]
   from = "/login/settings"
   to = "/index.html"
   status = 200
   force = true
-
+[[redirects]]
+  from = "/login/settings/index.html"
+  to = "/index.html"
+  status = 200
+  force = true
 [[redirects]]
   from = "/modbus-rtu"
   to = "/index.html"
   status = 200
   force = true
-
+[[redirects]]
+  from = "/modbus-rtu/index.html"
+  to = "/index.html"
+  status = 200
+  force = true
 [[redirects]]
   from = "/privacy"
   to = "/index.html"
   status = 200
   force = true
-
+[[redirects]]
+  from = "/privacy.html"
+  to = "/index.html"
+  status = 200
+  force = true
 [[redirects]]
   from = "/terms"
   to = "/index.html"
   status = 200
   force = true
-
+[[redirects]]
+  from = "/terms.html"
+  to = "/index.html"
+  status = 200
+  force = true
 [[redirects]]
   from = "/data-deletion"
+  to = "/index.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "/data-deletion.html"
   to = "/index.html"
   status = 200
   force = true
