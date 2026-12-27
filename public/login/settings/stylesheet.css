@@ -1,0 +1,971 @@
+html{
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Outfit", sans-serif;
+}
+
+body{
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    background:
+        radial-gradient(circle at top right, rgba(0,120,255,.12), transparent 35%),
+        radial-gradient(circle at bottom left, rgba(0,255,180,.08), transparent 30%),
+        #050a19;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100dvh;
+    overflow-x: hidden;
+}
+
+.page{
+    flex: 1;
+    margin-top: 15rem;
+    margin-bottom: 10rem;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+}
+
+#nav_1{
+    padding: 0 2rem;
+    height: 7rem;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    transition: all 0.3s ease;
+}
+
+#nav_1.scrolled{
+    background: rgba(5,10,25,0.95);
+}
+
+.logo{
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+}
+
+.logo:hover{
+    color: inherit;
+}
+
+.logo img{
+    padding: 1rem 0;
+    height: 7rem;
+    width: auto;
+}
+
+.link_1{
+    display: flex;
+    align-items: center;
+}
+
+.user-menu {
+    position: relative;
+}
+
+.user-btn {
+    display: flex;
+    align-items: center;
+    background: none;
+    border: none;
+    gap: 1rem;
+    cursor: pointer;
+}
+
+.user-btn h3{
+    color: #fff;
+    font-size: 2rem;
+}
+
+.user-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    width: 20rem;
+    background: #090a2b;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+    display: block;
+    overflow: hidden;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(10px);
+    transition: all 0.2s ease;
+}
+
+.user-dropdown.show{
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.profile-avatar{
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 2rem;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #fff;
+}
+
+.profile-header{
+    background: #1c1e40;
+    width: 85%;
+    margin: 1.25rem auto;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.5rem;
+    align-items: center;
+    gap: 1rem;
+    border-radius: 1rem;
+}
+
+.profile-header h3{
+    color:#fff;
+    font-size:1.5rem;
+    font-weight:500;
+}
+
+.menu-list{
+    display: flex;
+    flex-direction: column;
+    padding:10px 0;
+    gap: 1rem;
+}
+
+.menu-item{
+    border-radius:1rem;
+    margin: 0 1.25rem;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 20px;
+    color:#fff;
+    text-decoration:none;
+    font-size:15px;
+    transition:background .2s;
+}
+
+.menu-item:hover{
+    border-radius:1rem;
+    background:#191b6d;
+}
+
+.menu-item i{
+    width:20px;
+    text-align:center;
+    color:#6B7280;
+}
+
+.menu-divider{
+    height:1px;
+    background:#2e2e55;
+    margin:8px 0;
+}
+
+.menu-item.selected{
+    background: #191b6d;
+}
+
+.menu-item.selected:hover{
+    background: #25289a;
+}
+
+.logout{
+    font-weight:500;
+    color:#e21f1f;
+}
+
+.logout:hover{
+    background:#e21f1f;
+    color:#fff;
+}
+
+.logo_text{
+    margin-left: 0.75rem;
+    font-size: 2.15rem;
+    font-weight: 500;
+    color: white;
+}
+
+.settings-container{
+    width: min(110rem, 92%);
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.settings-section{
+    width: 100%;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 1.6rem;
+    padding: 2.5rem;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.18);
+}
+
+.product-info{
+    display: flex;
+    gap: 1rem;
+}
+
+.product-info h2{
+    color: #fff;
+    font-size: 2.5rem;
+    font-weight: 600;
+}
+
+.section-title{
+    margin-bottom: 2.5rem;
+}
+
+.section-title h2{
+    color: #fff;
+    font-size: 2.4rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.section-title p, .reset_channels p{
+    color: #9ca3af;
+    font-size: 1.4rem;
+}
+
+.device-settings-row{
+    display: flex;
+    align-items: flex-end;
+    gap: 4rem;
+}
+
+.device-select-wrapper, .device-status-wrapper{
+    display: flex;
+}
+
+.device-select-wrapper{
+    width: 32rem;
+    position: relative;
+    display: inline-block;
+}
+
+#deviceSelect{
+    width: 100%;
+    height: 4.5rem;
+    padding: 0 1.4rem;
+    border-radius: 0.9rem;
+    border: 1px solid rgba(255,255,255,0.12);
+    background: #090f22;
+    color: #fff;
+    font-size: 1.5rem;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+}
+
+.select-arrow {
+    position: absolute;
+    right: 1.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+
+    color: #fff;
+    font-size: 1.2rem;
+
+    pointer-events: none;
+}
+
+#deviceSelect:focus{
+    border-color: rgba(0,150,255,0.6);
+}
+
+.status-indicator{
+    height: 4.5rem;
+    min-width: 12rem;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    border-radius: 0.9rem;
+    font-size: 1.4rem;
+    font-weight: 500;
+    background: rgba(255,255,255,0.04);
+}
+
+.status-dot{
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 50%;
+}
+
+.status-indicator.online{
+    color: #22c55e;
+}
+
+.status-indicator.online .status-dot{
+    background: #22c55e;
+}
+
+.status-indicator.offline{
+    color: #ef4444;
+}
+
+.status-indicator.offline .status-dot{
+    background: #ef4444;
+    animation: statusBlink 1.2s ease-in-out infinite;
+}
+
+.status-indicator.offline .status-text{
+    color: #ff3b3b;
+    animation: statusBlink 1.2s ease-in-out infinite;
+}
+
+@keyframes statusBlink{
+    0%,100%{
+        opacity:1;
+    }
+    50%{
+        opacity:.35;
+    }
+}
+
+.channel-settings-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+
+.reset_channels{
+    gap: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    margin-top: 2.5rem;
+    justify-content: space-between;
+}
+
+
+.reset-channels-btn{
+    width: 15rem;
+    height: 3rem;
+    border-radius:1rem;
+    border: none;
+    align-items:center;
+    background:#191b6d;
+    color:#fff;
+    transition:background .2s;
+}
+
+.reset-channels-btn:hover{
+    background:#e21f1f;
+    color:#fff;
+}
+
+.channel-setting-card {
+    width: 100%;
+    min-height: 7rem;
+    padding: 1.5rem 1.8rem;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    background: rgba(255,255,255,0.035);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 1.2rem;
+}
+
+.channel-top-row {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.channel-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+}
+
+.channel-label {
+    color: #9ca3af;
+    font-size: 1.2rem;
+}
+
+.channel-name {
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: 500;
+    word-break: break-word;
+}
+
+.rename-btn {
+    height: 4rem;
+    padding: 0 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 0.8rem;
+    background: #191b6d;
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.rename-btn:hover {
+    background: #25289a;
+}
+
+.channel-edit-form {
+    display: none;
+    width: 100%;
+}
+
+.channel-edit-form.active {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    width: 100%;
+}
+
+.channel-edit-form input {
+    width: 100%;
+    height: 4.2rem;
+    padding: 0 1.4rem;
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 0.9rem;
+    background: #080e20;
+    color: #fff;
+    font-family: "Outfit", sans-serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    outline: none;
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.channel-edit-form input:focus {
+    border-color: rgba(0,150,255,0.65);
+    box-shadow: 0 0 0 3px rgba(0,150,255,0.08);
+}
+
+.channel-edit-buttons {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.save-btn, .cancel-btn {
+    height: 4rem;
+    padding: 0 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: 0.8rem;
+    border: none;
+    font-size: 1.3rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.save-btn {
+    background: #16a34a;
+    color: #fff;
+}
+
+.save-btn:hover {
+    background: #15803d;
+}
+
+.cancel-btn {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+}
+
+.cancel-btn:hover {
+    background: rgba(255,255,255,0.14);
+}
+
+.settings-loading{
+    color: #9ca3af;
+    font-size: 1.4rem;
+    padding: 2rem 0;
+}
+
+.settings-error{
+    color: #ef4444;
+    font-size: 1.4rem;
+    padding: 1.5rem;
+    background: rgba(239,68,68,0.08);
+    border-radius: 0.8rem;
+}
+
+.settings-alert{
+    position: fixed;
+    right: 2.5rem;
+    bottom: 2.5rem;
+    min-width: 28rem;
+    max-width: 40rem;
+    padding: 1.4rem 1.8rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: #111827;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 1rem;
+    color: #fff;
+    font-size: 1.4rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(2rem);
+    transition: all 0.3s ease;
+    z-index: 9999;
+}
+
+.settings-alert.show{
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.settings-alert.success{
+    border-left: 4px solid #22c55e;
+}
+
+.settings-alert.error{
+    border-left: 4px solid #ef4444;
+}
+
+#settingsAlertIcon{
+    font-size: 1.7rem;
+}
+
+.settings-alert.success #settingsAlertIcon{
+    color: #22c55e;
+}
+
+.settings-alert.error #settingsAlertIcon{
+    color: #ef4444;
+}
+
+.wifi-section-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.wifi-count {
+    padding: 0.6rem 1.2rem;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 2rem;
+    color: #fff;
+    background: rgba(255,255,255,0.05);
+    font-size: 1.4rem;
+    white-space: nowrap;
+}
+
+.wifi-hotspot-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-top: 2rem;
+}
+
+.wifi-hotspot-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.6rem 1.8rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 1.2rem;
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease,
+        transform 0.2s ease;
+}
+
+.wifi-hotspot-card:hover {
+    background: rgba(255,255,255,0.06);
+    border-color: rgba(255,255,255,0.15);
+}
+
+.wifi-hotspot-info {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-width: 0;
+}
+
+.wifi-hotspot-name {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: #fff;
+    font-size: 1.6rem;
+    font-weight: 500;
+    min-width: 0;
+}
+
+.wifi-hotspot-name span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.wifi-hotspot-name i {
+    color: #fff;
+    font-size: 1.5rem;
+}
+
+.wifi-connected {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.45rem 0.9rem;
+    border-radius: 2rem;
+    background: rgba(34,197,94,0.1);
+    color: #4ade80;
+    font-size: 1.2rem;
+    white-space: nowrap;
+}
+
+.wifi-connected i {
+    font-size: 0.65rem;
+}
+
+.wifi-delete-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.8rem 1.2rem;
+    border: 1px solid rgba(239,68,68,0.35);
+    border-radius: 0.8rem;
+    background: rgba(239,68,68,0.08);
+    color: #f87171;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.wifi-delete-btn:hover:not(:disabled) {
+    background: rgba(239,68,68,0.18);
+    border-color: rgba(239,68,68,0.6);
+}
+
+.wifi-delete-btn:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.wifi-add-container {
+    margin-top: 1.5rem;
+}
+
+.add-wifi-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    width: 100%;
+    padding: 1.2rem;
+    border: 1px dashed rgba(255,255,255,0.2);
+    border-radius: 1rem;
+    background: rgba(255,255,255,0.03);
+    color: #fff;
+    font-size: 1.4rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.add-wifi-btn:hover:not(:disabled) {
+    background: rgba(255,255,255,0.07);
+    border-color: rgba(255,255,255,0.35);
+}
+
+.add-wifi-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.wifi-add-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    padding: 1.8rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 1.2rem;
+}
+
+.wifi-form-title {
+    color: #fff;
+    font-size: 1.7rem;
+    font-weight: 500;
+    margin-bottom: 0.4rem;
+}
+
+.wifi-add-form input {
+    width: 100%;
+    padding: 1.2rem 1.4rem;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 0.8rem;
+    outline: none;
+    background: rgba(0,0,0,0.2);
+    color: #fff;
+    font-size: 1.4rem;
+}
+
+.wifi-add-form input::placeholder {
+    color: rgba(255,255,255,0.45);
+}
+
+.wifi-add-form input:focus {
+    border-color: rgba(255,255,255,0.35);
+}
+
+.wifi-form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.wifi-save-btn, .wifi-cancel-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.7rem;
+    padding: 1rem 1.5rem;
+    border-radius: 0.8rem;
+    font-size: 1.3rem;
+    cursor: pointer;
+}
+
+.wifi-save-btn {
+    border: none;
+    background: #fff;
+    color: #050a19;
+}
+
+.wifi-save-btn:hover:not(:disabled) {
+    opacity: 0.9;
+}
+
+.wifi-save-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.wifi-cancel-btn {
+    border: 1px solid rgba(255,255,255,0.15);
+    background: transparent;
+    color: #fff;
+}
+
+.wifi-cancel-btn:hover {
+    background: rgba(255,255,255,0.06);
+}
+
+.wifi-limit-message {
+    text-align: center;
+    padding: 1rem;
+    color: rgba(255,255,255,0.5);
+    font-size: 1.3rem;
+}
+
+.footer_bottom{
+    display: flex;
+    align-items: center;
+    margin: 0 2rem;
+    padding:1rem 0;
+    text-align:center;
+    justify-content: space-between;
+}
+
+footer{
+    background:#111827;
+    color:white;
+}
+
+.foot_logo{
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+}
+
+.foot_logo:hover{
+    color: inherit;
+}
+
+.footer_bottom img{
+    height: 4rem;
+    width: auto;
+}
+
+.rights{
+    font-size: 1.25rem;
+}
+
+@media (max-width: 768px) {
+
+     html, body{
+        overflow-x: hidden;
+    }
+
+    #nav_1{
+        position: fixed;
+    }
+
+    img{
+        height: 1rem;
+        width: 1rem;
+    }
+
+    #userid{
+        font-size: 1.5rem;
+    }
+
+    .user-btn svg{
+        width: 2rem;
+        height: 2rem;
+    }
+
+    .page{
+        margin-top: 10rem;
+        margin-bottom: 6rem;
+    }
+
+    .settings-container{
+        width: 94%;
+    }
+
+    .settings-section{
+        padding: 1.8rem;
+    }
+
+    .section-title h2, .product-info h2{
+        font-size: 2rem;
+    }
+
+    .device-settings-row{
+        display: flex;
+        flex-direction: row;
+        align-items: stretch;
+        gap: 1.8rem;
+    }
+
+    .device-select-wrapper{
+        width: 100%;
+    }
+
+    .channel-setting-card {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+    }
+
+    .channel-top-row {
+        width: 100%;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+    }
+
+    .channel-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .rename-btn {
+        flex-shrink: 0;
+        align-self: flex-start;
+    }
+
+    .channel-edit-form {
+        width: 100%;
+    }
+
+    .settings-alert{
+        left: 1.5rem;
+        right: 1.5rem;
+        bottom: 1.5rem;
+        min-width: auto;
+        max-width: none;
+    }
+
+    .wifi-hotspot-card {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1.2rem;
+    }
+
+    .wifi-hotspot-info {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .wifi-delete-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .wifi-form-actions {
+        flex-direction: column;
+    }
+
+    .wifi-save-btn, .wifi-cancel-btn {
+        width: 100%;
+    }
+
+    .wifi-section-title {
+        align-items: flex-start;
+    }
+
+    .logo_text{
+        font-size: 1.5rem;
+    }
+
+    .rights{
+        font-size: 1rem;
+    }
+}
