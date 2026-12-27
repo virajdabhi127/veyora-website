@@ -1,10 +1,69 @@
 [build]
-  publish = "."
+  command = "npm run build"
+  publish = "dist"
 
-[build.processing]
-  skip_processing = false
+[[redirects]]
+  from = "/about"
+  to = "/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/admin"
+  to = "/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/energy-monitor"
+  to = "/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/energy-monitor/dashboard"
+  to = "/index.html"
+  status = 200
+  force = true
 
 [[redirects]]
   from = "/dashboard"
-  to = "/energy-monitor/dashboard/index.html"
+  to = "/index.html"
   status = 200
+  force = true
+
+[[redirects]]
+  from = "/login"
+  to = "/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/login/settings"
+  to = "/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/modbus-rtu"
+  to = "/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/privacy"
+  to = "/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/terms"
+  to = "/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/data-deletion"
+  to = "/index.html"
+  status = 200
+  force = true
