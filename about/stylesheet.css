@@ -236,9 +236,15 @@ html{
     color:white;
 }
 
+.social_icons i{
+    font-size: 2rem;
+}
+
 .slide{
-    max-height:100vh;
-    position :relative;
+    position: relative;
+    height: 70vh;
+    min-height: 40rem;
+    background: #050A19;
 }
 
 .slide img{
@@ -251,117 +257,126 @@ html{
     content:"";
     position:absolute;
     inset:0;
-    background:
-    rgba(0,0,0,0.5);
+    background: linear-gradient(90deg, rgba(0,0,0,0.75), rgba(0,0,0,0.3));
 }
 
 .hero-content{
     position:absolute;
     top:50%;
     left:10%;
+    right:2rem;
     transform:translateY(-50%);
     z-index:10;
     color:white;
-    max-width:70rem;
+    max-width:60rem;
 }
 
 .hero-content h1{
-    font-size:4rem;
+    font-size:4.5rem;
     margin-bottom:2rem;
 }
 
 .text_head{
-    font-size:2rem;
-    max-width: 50rem;
+    font-size:2.4rem;
 }
 
 .text_hero{
-    font-size: 2rem;
-    margin-top: 2rem;
+    font-size:2rem;
+    margin-top:1.5rem;
 }
 
-.our_expertise{
-    max-width: 120rem;
-    margin: 6rem auto;
+.section{
+    padding: 8rem 2rem;
     text-align: center;
 }
 
-.our_expertise h1{
-    font-size: 5rem;
-    font-weight: 700;
+.section_tint{
+    background: #eef4ff;
 }
 
-.our_expertise h1::after{
-    content:"";
-    display:block;
-    width:32rem;
-    height:5px;
-    margin:1rem auto;
-    border-radius:10px;
-    background: linear-gradient(
-    90deg,
-    #1d4ed8,
-    #38bdf8,
-    #1d4ed8
-    );
-    background-size: 200% 100%;
-    animation: lineGlow 5s linear infinite;
+.section h2, .cta h2{
+    font-size: 3.6rem;
+    line-height: 1.2;
 }
 
-@keyframes lineGlow{
-    0%{
-        background-position: 200% 0;
-    }
-    100%{
-        background-position: -200% 0;
-    }
+.section_intro{
+    max-width: 75rem;
+    margin: 2rem auto 0;
+    font-size: 1.8rem;
+    line-height: 1.7;
+    color: #475569;
 }
 
-.grid{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:3rem;
-    margin-top:5rem;
+.cards{
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 2.5rem;
+    max-width: 120rem;
+    margin: 5rem auto 0;
 }
 
-.box{
-    background:#eef4ff;
-    border-radius:2.5rem;
-    padding:4rem;
-    display:flex;
-    align-items: center;
-    gap:2.5rem;
-    transition:0.3s ease;
+.card{
+    background: white;
+    padding: 4rem 2.5rem;
+    border-radius: 1.5rem;
     box-shadow: 0 12px 30px rgba(0,0,0,0.08);
 }
 
-.box h2{
-    font-size:2.4rem;
-    margin-bottom:1.5rem;
-    color: #2e4b7a;
+.card i{
+    font-size: 3.5rem;
+    color: #3B82F6;
 }
 
-.box p{
-    font-size:1.8rem;
-    line-height:1.8;
-    color:#555;
+.card h3{
+    font-size: 2.2rem;
+    margin: 2rem 0 1rem;
 }
 
-.icon{
-    min-width: 9rem;
-    height:9rem;
-    border-radius:50%;
-    color: #2e4b7a;
-    background:white;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+.card p{
+    font-size: 1.6rem;
+    line-height: 1.7;
+    color: #555;
 }
 
-.icon svg{
-    width:4.5rem;
-    height:4.5rem;
+.tech_list{
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 4rem;
+}
+
+.tech_list li{
+    font-size: 1.7rem;
+    padding: 1.2rem 2.4rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 5rem;
+}
+
+.cta{
+    padding: 7rem 2rem;
+    text-align: center;
+    background: #050A19;
+    color: white;
+}
+
+.hero-btn{
+    display: inline-block;
+    margin-top: 2rem;
+    padding: 14px 34px;
+    font-size: 16px;
+    font-weight: 600;
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #1b4e9b, #0e418d);
+}
+
+@media (max-width:1024px){
+    .cards{
+        grid-template-columns: repeat(2,1fr);
+    }
 }
 
 @media (max-width:768px) {
@@ -487,67 +502,31 @@ html{
 
     .hero-content{
         left: 2rem;
-        right: 2rem;
-        max-width: 100%;
-        top: 55%;
-        transform: translateY(-50%);
     }
 
     .hero-content h1{
-        font-size: 2.6rem;
-        line-height: 1.1;
+        font-size: 2.8rem;
     }
 
-    .heroSwiper{
-        height:50vh;
+    .text_head{
+        font-size: 1.8rem;
     }
 
-    .hero-content p{
+    .text_hero{
         font-size: 1.5rem;
-        margin-top: 1.5rem;
     }
 
-    .grid{
-        grid-template-columns: repeat(2,1fr);
+    .section{
+        padding: 5rem 2rem;
     }
 
-    .our_expertise{
-        margin: 2rem 1.25rem;
-        margin-bottom: 4rem;
-    }
-
-    .our_expertise h1{
+    .section h2, .cta h2{
         font-size: 2.6rem;
     }
 
-    .our_expertise h1::after{
-        width: 22rem;
-    }
-
-    .box h2{
-        font-size: 1.6rem;
-    }
-
-    .box p{
-        font-size: 1.25rem;
-    }
-
-    .box{
-        flex-direction: column;
-        text-align: center;
-        padding: 1.5rem;
-        gap: 1rem;
-    }
-
-    .icon{
-        min-width: 5rem;
-        width: 5rem;
-        height: 5rem;
-    }
-
-    .icon svg{
-        width: 2.5rem;
-        height: 2.5rem;
+    .cards{
+        grid-template-columns: 1fr;
+        margin-top: 3rem;
     }
 
 }

@@ -236,6 +236,10 @@ html{
     color:white;
 }
 
+.social_icons i{
+    font-size: 2rem;
+}
+
 @media (max-width:768px) {
     
     html, body{

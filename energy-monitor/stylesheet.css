@@ -353,6 +353,10 @@ hr{
     color:white;
 }
 
+.social_icons i{
+    font-size: 2rem;
+}
+
 .text_head{
     font-size:2rem;
     max-width: 50rem;

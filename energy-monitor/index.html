@@ -56,7 +56,6 @@
                 <div class="swiper-slide slide">
                     <img src="/images/wallpaper_1.png">
                     <div class="hero-content">
-                        <p>Veyora Smart Energy Monitor</p>
                         <h1>See exactly where every unit of electricity goes</h1>
                         <p class="text_hero">Your bill shows one total. Veyora shows which circuit caused it, what it will cost you this month, and tells you where you can save it.</p>
                         <div class="actions">
@@ -303,7 +302,7 @@
             <div class="footer_col">
                 <h3 id="contact">Contact</h3>
                 <ul>
-                    <li><a href="mailto:enquiry.veyora@gmail.com" onclick="copyEmail()">enquiry.veyora@gmail.com</a></li>
+                    <li><a href="mailto:enquiry.veyora@gmail.com" target="_blank" rel="noopener" onclick="copyEmail()">enquiry.veyora@gmail.com</a></li>
                     <li><a href="tel:+919429587233">+91 9429587233</a></li>
                     <li>Rajkot, Gujarat - 360001</li>
                     <li>
@@ -398,6 +397,14 @@
                 }
             });
         });
+    </script>
+    <script>
+        // Phones open the mail app; computers open Gmail in a new tab
+        if (!/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+            const footerMail = document.querySelector('.footer a[href^="mailto:"]');
+            footerMail.href = "https://mail.google.com/mail/?view=cm&fs=1&to=enquiry.veyora@gmail.com";
+            footerMail.removeAttribute("onclick");
+        }
     </script>
 </body>
 </html>
